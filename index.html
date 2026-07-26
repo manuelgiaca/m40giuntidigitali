@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>M40 Giunto Digitale</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="intestazione">
+
+        <div class="contenitore">
+
+            <h1>M40 Giunto Digitale</h1>
+
+            <p>
+                Compilazione digitale M40 di giunto treno
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <main class="contenitore">
+
+
+        <!-- DATI DEL TRENO -->
+
+        <section class="scheda">
+
+            <h2>Dati del treno</h2>
+
+            <div class="griglia">
+
+                <div class="campo">
+
+                    <label for="numeroTreno">
+                        Numero treno
+                    </label>
+
+                    <input
+                        id="numeroTreno"
+                        type="text"
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="nomeStazione">
+                        Stazione di giunto treno
+                    </label>
+
+                    <input
+                        id="nomeStazione"
+                        type="text"
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="datadeltreno">
+                        Data
+                    </label>
+
+                    <input
+                        id="datadeltreno"
+                        type="date"
+                    >
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TIPO DI REGOLATORE -->
+
+        <section class="scheda">
+
+            <h2>Tipo di regolatore</h2>
+
+            <div class="griglia">
+
+                <div class="campo">
+
+                    <span class="etichetta">
+                        Regolatore
+                    </span>
+
+                    <div class="scelta-radio">
+
+                        <label class="opzione-radio">
+
+                            <input
+                                id="tipoDM"
+                                type="radio"
+                                name="tipo"
+                                value="DM"
+                            >
+
+                            <span>DM</span>
+
+                        </label>
+
+
+                        <label class="opzione-radio">
+
+                            <input
+                                id="tipoDCO"
+                                type="radio"
+                                name="tipo"
+                                value="DCO"
+                            >
+
+                            <span>DCO</span>
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="localitaRegolatore">
+                        Località DM/DCO
+                    </label>
+
+                    <input
+                        id="localitaRegolatore"
+                        type="text"
+                        placeholder="Es. Milano Centrale"
+                    >
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DATI DEL PERSONALE -->
+
+        <section class="scheda">
+
+            <h2>Dati del personale</h2>
+
+            <div class="griglia">
+
+                <div class="campo">
+
+                    <label for="cognomePDC">
+                        Cognome macchinista PdC
+                    </label>
+
+                    <input
+                        id="cognomePDC"
+                        type="text"
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="cognomeRDC">
+                        Cognome regolatore RdC
+                    </label>
+
+                    <input
+                        id="cognomeRDC"
+                        type="text"
+                    >
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- NUMERAZIONE -->
+
+        <section class="scheda">
+
+            <h2>Numerazione M40</h2>
+
+            <div class="griglia">
+
+
+                <div class="blocco-numerazione">
+
+                    <h3>M40 PdC</h3>
+
+                    <div class="progressivo-box">
+
+                        <span>
+                            Progressivo automatico
+                        </span>
+
+                        <strong id="progressivoPDC">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="saltuarioPDC">
+                            Numero saltuario PdC
+                        </label>
+
+                        <input
+                            id="saltuarioPDC"
+                            type="number"
+                            min="1"
+                            max="99"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="blocco-numerazione">
+
+                    <h3>M40 RdC</h3>
+
+                    <div class="campo">
+
+                        <label for="progressivoRDC">
+                            Progressivo comunicato dal RdC
+                        </label>
+
+                        <input
+                            id="progressivoRDC"
+                            type="number"
+                            min="1"
+                            max="99"
+                        >
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="saltuarioRDC">
+                            Numero saltuario RdC
+                        </label>
+
+                        <input
+                            id="saltuarioRDC"
+                            type="number"
+                            min="1"
+                            max="99"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRASMISSIONE -->
+
+        <section class="scheda">
+
+            <h2>Trasmissione</h2>
+
+            <div class="griglia">
+
+                <div class="campo">
+
+                    <label for="oraTrasmissione">
+                        Ora di trasmissione concordata
+                    </label>
+
+                    <input
+                        id="oraTrasmissione"
+                        type="time"
+                    >
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PULSANTI -->
+
+        <section class="barra-azioni">
+
+            <button
+                id="generaM40"
+                class="pulsante pulsante-primario"
+            >
+                Genera anteprima
+            </button>
+
+            <button
+                id="confermaM40"
+                class="pulsante pulsante-successo"
+            >
+                Conferma M40
+            </button>
+
+            <button
+                id="stampaM40"
+                class="pulsante pulsante-neutro"
+            >
+                Stampa M40
+            </button>
+
+            <button
+                id="archivioM40"
+                class="pulsante pulsante-archivio"
+            >
+                Archivio M40
+            </button>
+
+        </section>
+
+
+        <!-- ANTEPRIMA -->
+
+        <section class="scheda scheda-anteprima">
+
+            <h2>Anteprima</h2>
+
+            <div id="anteprimaM40">
+
+                <p class="anteprima-vuota">
+                    Genera un M40 per visualizzare l'anteprima.
+                </p>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
